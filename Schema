@@ -1,0 +1,48 @@
+📊 Database Schema Diagram
+
+
+ROUTES
+------------------------------------------------
+PK  route_id
+    route_name
+    start_point
+    end_point
+    distance_km
+------------------------------------------------
+        1
+        |
+        | (one route has many buses)
+        |
+        ∞
+BUSES
+------------------------------------------------
+PK  bus_id
+    bus_number
+    capacity
+FK  route_id
+------------------------------------------------
+        1
+        |
+        | (one bus has one driver)
+        |
+        1
+DRIVERS
+------------------------------------------------
+PK  driver_id
+    driver_name
+    license_number
+    phone_number
+FK  bus_id
+------------------------------------------------
+
+
+ROUTES           BUSES            TICKETS
+------------------------------------------------
+route_id   <---- bus_id ---->   ticket_id
+                           FK  bus_id
+                           FK  route_id
+                               passenger_name
+                               fare
+                               travel_date
+                               booking_time
+------------------------------------------------
